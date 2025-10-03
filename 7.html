@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Las Alucines Podcast</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;700&family=Great+Vibes&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            background-color: #f9d5e5;
+            font-family: 'Inter', sans-serif;
+            font-weight: 400;
+            font-size: 16px;
+            line-height: 1.7;
+            color: #333;
+            margin: 0;
+            padding: 0;
+            scroll-behavior: smooth;
+        }
+        a {
+            text-decoration: none;
+            color: #a83c66;
+            font-weight: 500;
+        }
+        header {
+            background-color: #c94f7c;
+            color: white;
+            padding: 20px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 20px;
+        }
+        header img.logo {
+            width: 80px;
+            height: 80px;
+            border-radius: 10px;
+            margin-left: 20px;
+            flex-shrink: 0;
+        }
+        header h1 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 3em;
+            margin: 0;
+            letter-spacing: 1px;
+            flex: 1;
+            text-align: center;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+        }
+        nav {
+            background: #f2b6cf;
+            padding: 15px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            align-items: center;
+        }
+        nav a {
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            font-size: 1.1em;
+            color: #a83c66;
+            transition: color 0.3s ease, transform 0.2s ease;
+            padding: 8px 12px;
+            border-radius: 5px;
+        }
+        nav a:hover {
+            color: #000;
+            transform: scale(1.05);
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+        .container {
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 20px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+        section {
+            margin-bottom: 60px;
+            padding: 30px;
+            border-bottom: 1px solid #f2b6cf;
+            transition: opacity 0.5s ease-in-out;
+            opacity: 0;
+        }
+        section.visible {
+            opacity: 1;
+        }
+        section:last-child {
+            border-bottom: none;
+        }
+        #elementos {
+            display: none;
+            opacity: 1;
+        }
+        #elementos.active {
+            display: block;
+        }
+        h2, h3 {
+            font-family: 'Playfair Display', serif;
+            color: #c94f7c;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        h2 {
+            font-size: 2em;
+            font-weight: 700;
+        }
+        h3 {
+            font-size: 1.5em;
+            font-weight: 600;
+        }
+        p {
+            font-family: 'Inter', sans-serif;
+            font-size: 1em;
+            text-align: justify;
+            margin-bottom: 15px;
+        }
+        img {
+            border-radius: 10px;
+            width: 100%;
+            height: auto;
+            margin: 20px 0;
+            transition: transform 0.3s ease;
+        }
+        img:hover {
+            transform: scale(1.02);
+        }
+        table {
+            width: 90%;
+            margin: 20px auto;
+            border-collapse: collapse;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+        }
+        th, td {
+            border: 1px solid #c94f7c;
+            padding: 12px;
+            text-align: center;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95em;
+        }
+        th {
+            background-color: #f2b6cf;
+            color: #333;
+            font-weight: 600;
+        }
+        tr:nth-child(even) {
+            background-color: #fde2eb;
+        }
+        tr:nth-child(odd) {
+            background-color: #fff0f5;
+        }
+        .features ul {
+            list-style: none;
+            padding: 0;
+            text-align: left;
+        }
+        .features li {
+            background: #fce4ec;
+            margin: 10px 0;
+            padding: 12px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: transform 0.2s ease;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95em;
+        }
+        .features li:hover {
+            transform: translateY(-3px);
+        }
+        .features li img {
+            width: 30px;
+            height: 30px;
+        }
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        .gallery img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 12px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease;
+        }
+        .gallery img:hover {
+            transform: scale(1.05);
+        }
+        .video iframe {
+            width: 100%;
+            height: 500px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+        .more-videos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        .more-videos iframe {
+            width: 100%;
+            height: 300px;
+            border-radius: 12px;
+        }
+        .form-section {
+            margin-top: 50px;
+        }
+        .form-card {
+            background: #fff0f5;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        fieldset {
+            border: 2px solid #c94f7c;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+        legend {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            font-size: 1.2em;
+            color: #c94f7c;
+        }
+        .form-group {
+            margin-bottom: 15px;
+            text-align: left;
+        }
+        .form-group label {
+            font-family: 'Inter', sans-serif;
+            font-weight: 500;
+            color: #c94f7c;
+            display: block;
+            margin-bottom: 5px;
+            font-size: 1em;
+        }
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #c94f7c;
+            border-radius: 8px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95em;
+            transition: border 0.3s ease;
+        }
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: #a83c66;
+            outline: none;
+        }
+        .form-group input[type="radio"],
+        .form-group input[type="checkbox"] {
+            width: auto;
+            margin-right: 5px;
+        }
+        .form-submit {
+            background-color: #c94f7c;
+            color: white;
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: block;
+            margin: 0 auto;
+            font-size: 1em;
+        }
+        .form-submit:hover {
+            background-color: #a83c66;
+            transform: scale(1.05);
+        }
+        footer {
+            background: #c94f7c;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            margin-top: 40px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9em;
+        }
+        footer a {
+            color: white;
+            margin: 0 10px;
+            transition: color 0.3s;
+        }
+        footer a:hover {
+            color: #fde2eb;
+        }
+        audio {
+            display: none;
+        }
+        .episodios {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+        }
+        .episodio-card {
+            background: #fce4ec;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            width: 300px;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+        .episodio-card:hover {
+            transform: scale(1.05);
+        }
+        .episodio-card iframe {
+            width: 100%;
+            height: 200px;
+            margin-bottom: 10px;
+        }
+        @media (max-width: 1024px) {
+            nav {
+                gap: 10px;
+                padding: 10px;
+            }
+            nav a {
+                font-size: 1em;
+                padding: 6px 8px;
+            }
+        }
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                align-items: center;
+                gap: 10px;
+            }
+            header img.logo {
+                margin: 0;
+            }
+            header h1 {
+                font-size: 2em;
+                text-align: center;
+            }
+            nav {
+                flex-direction: column;
+                gap: 8px;
+            }
+            nav a {
+                display: block;
+                margin: 0;
+                font-size: 1em;
+                padding: 10px;
+                text-align: center;
+            }
+            .video iframe {
+                height: 300px;
+            }
+            h2 {
+                font-size: 1.8em;
+            }
+            h3 {
+                font-size: 1.3em;
+            }
+            p, .features li, th, td {
+                font-size: 0.9em;
+            }
+            .gallery {
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            }
+            .episodio-card {
+                width: 100%;
+                max-width: 300px;
+            }
+            #intro video {
+                min-width: 100%;
+            }
+        }
+        @media (max-width: 480px) {
+            .container {
+                margin: 10px;
+                padding: 15px;
+            }
+            section {
+                padding: 20px;
+            }
+            table {
+                width: 100%;
+                font-size: 0.85em;
+            }
+            th, td {
+                padding: 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <audio autoplay loop>
+        <source src="alucin.mp3" type="audio/mpeg">
+        Tu navegador no soporta el elemento de audio.
+    </audio>
+
+    <header>
+        <img src="https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/31/b5/51/31b5515f-fc92-1cb4-e066-b9847089f804/mza_11538729467756891479.jpg/1200x1200bf-60.jpg" alt="Logo Las Alucines" class="logo">
+        <h1>Tu Nuevo Estilo de Vida</h1>
+    </header>
+    <nav>
+        <a href="#intro">Introducción</a>
+        <a href="#plataformas">Plataformas</a>
+        <a href="#caracteristicas">Características</a>
+        <a href="#galeria">Galería</a>
+        <a href="#episodios">Episodios Destacados</a>
+        <a href="#videos">Más Videos</a>
+        <a href="#comparacion">Comparación</a>
+        <a href="#formulario">Opinión</a>
+        <a href="#elementos" id="toggle-elementos">Herramientas Utilizadas</a>
+    </nav>
+
+    <div class="container">
+        <section id="intro">
+            <video autoplay loop muted playsinline>
+                <source src="video.mp4" type="video/mp4">
+                Tu navegador no soporta el elemento de video.
+            </video>
+            <h2>Introducción e Historia</h2>
+            <img src="https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/31/b5/51/31b5515f-fc92-1cb4-e066-b9847089f804/mza_11538729467756891479.jpg/1200x1200bf-60.jpg" alt="Logo del podcast Las Alucines">
+            <p>Las Alucines son un dúo conformado por Lupita Villalobos y Kassandra “Quesito” Quezada. Desde su inicio en 2024, se han consolidado como una de las voces más frescas y divertidas en el mundo de los podcasts en México.</p>
+            <p>Su estilo único mezcla el humor con experiencias personales, relatando anécdotas cotidianas que muchas veces exageran para conectar con su público. Esta espontaneidad ha sido clave en el éxito de su proyecto.</p>
+            <p>El nombre “Las Alucines” proviene de la palabra “alucín”, muy usada en el norte de México para describir a alguien que exagera demasiado. Este concepto refleja su identidad: hacer reír, dramatizar y entretener con cada episodio.</p>
+            <p>Gracias a su autenticidad, han construido una comunidad leal llamada “alucinatis”. Esta audiencia participa activamente en redes sociales, comparte clips de sus episodios y contribuye a su creciente popularidad.</p>
+            <p>No solo se han quedado en el ámbito digital. Han realizado giras en vivo como “Tu Nuevo Estilo de Vida Tour” y han recibido premios como “Creadoras del Año” en los TikTok Awards, confirmando su influencia en la cultura digital mexicana.</p>
+        </section>
+
+        <section id="plataformas">
+            <h2>Plataformas y Alcance</h2>
+            <table>
+                <tr>
+                    <th>Plataforma</th>
+                    <th>Tipo de Contenido</th>
+                    <th>Seguidores</th>
+                </tr>
+                <tr>
+                    <td>Spotify</td>
+                    <td>Episodios completos</td>
+                    <td>+500,000</td>
+                </tr>
+                <tr>
+                    <td>YouTube</td>
+                    <td>Videos y clips</td>
+                    <td>+400,000</td>
+                </tr>
+                <tr>
+                    <td>TikTok</td>
+                    <td>Momentos virales</td>
+                    <td>+1,000,000</td>
+                </tr>
+            </table>
+        </section>
+
+        <section id="caracteristicas">
+            <h2>Características Clave</h2>
+            <div class="features">
+                <ul>
+                    <li>
+                        <img src="https://cdn-icons-png.flaticon.com/512/616/616408.png" alt="Micrófono">
+                        <p>Su estilo narrativo combina humor y exageración de situaciones cotidianas.</p>
+                    </li>
+                    <li>
+                        <img src="https://cdn-icons-png.flaticon.com/512/2948/2948037.png" alt="Comunidad">
+                        <p>Construyen una comunidad leal de fans llamada “alucinatis”.</p>
+                    </li>
+                    <li>
+                        <img src="https://cdn-icons-png.flaticon.com/512/3468/3468377.png" alt="Creatividad">
+                        <p>Usan frases propias y expresiones únicas que identifican a su público.</p>
+                    </li>
+                    <li>
+                        <img src="https://cdn-icons-png.flaticon.com/512/747/747086.png" alt="Atención">
+                        <p>Mantienen la atención de su audiencia gracias a su espontaneidad.</p>
+                    </li>
+                    <li>
+                        <img src="https://cdn-icons-png.flaticon.com/512/535/535285.png" alt="Diversión">
+                        <p>Transforman experiencias simples en momentos divertidos y memorables.</p>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="galeria">
+            <h2>Galería de Imágenes</h2>
+            <div class="gallery">
+                <img src="https://i.pinimg.com/736x/d9/da/58/d9da58fdad93d4d4d57261f3cff960f5.jpg" alt="Lupita y Kassandra en un evento en vivo">
+                <img src="https://i.pinimg.com/736x/3a/81/51/3a8151c4e425a97932b751d4c4aabb4b.jpg" alt="Las Alucines en sesión de grabación">
+                <img src="https://tvazteca.brightspotcdn.com/f0/63/fac045934e93acb6f4bd3e8273b8/las-alucines-podcast-anuncia-nuevo-tour-2025-fecha-sedes-y-boletos.jpg" alt="Promoción del Tour 2025">
+                <img src="https://i.pinimg.com/736x/59/50/8c/59508c2d3e59e86336827c8ddfef9c63.jpg" alt="Las Alucines en TikTok Awards">
+                <img src="https://i.pinimg.com/736x/e6/89/b3/e689b390b2c3330c775987d4b02cb27c.jpg" alt="Momento divertido en el podcast">
+                <img src="https://noro.mx/wp-content/uploads/2024/11/las-alucines-lupita-villalobos-4-800x799.jpg" alt="Lupita Villalobos en entrevista">
+                <img src="https://tse2.mm.bing.net/th/id/OIP.sF6z-iuFc81GptdvxkXX9AHaEK?cb=12&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Las Alucines en un evento promocional">
+                <img src="https://i.pinimg.com/736x/8a/85/4e/8a854e20e5f7697ed42dddee2602f1f7.jpg" alt="Kassandra en el escenario">
+                <img src="https://i.pinimg.com/736x/1c/8a/a8/1c8aa86849f14301186fbd56ce764778.jpg" alt="Las Alucines con fans">
+                <img src="https://i.pinimg.com/736x/ac/62/c7/ac62c7ff18475e71fe47f6c5dfb7e200.jpg" alt="Póster del podcast">
+            </div>
+        </section>
+
+        <section id="episodios">
+            <h2>Episodios Destacados</h2>
+            <div class="episodios">
+                <div class="episodio-card">
+                    <iframe src="https://www.youtube.com/embed/JSxNZbQ6X4w" title="Episodio 1"></iframe>
+                    <h3>Sentimentales | Las Alucines | 02x11</h3>
+                    <p>Un episodio lleno de emociones y anécdotas personales.</p>
+                </div>
+                <div class="episodio-card">
+                    <iframe src="https://www.youtube.com/embed/6ggtPavplS0" title="Episodio 2"></iframe>
+                    <h3>Nosotras éramos Pick Me | Las Alucines | 01x52</h3>
+                    <p>Risas aseguradas con historias divertidas.</p>
+                </div>
+                <div class="episodio-card">
+                    <iframe src="https://www.youtube.com/embed/fD6yZUc9JLc" title="Episodio 3"></iframe>
+                    <h3>MIGAJERAS 💔 | Las Alucines | 02x04</h3>
+                    <p>Explorando temas de amor y amistad.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="videos">
+            <h2>Más Videos</h2>
+            <div class="more-videos">
+                <iframe src="https://www.youtube.com/embed/JSxNZbQ6X4w" title="Video Destacado 1"></iframe>
+                <iframe src="https://www.youtube.com/embed/6ggtPavplS0" title="Video Destacado 2"></iframe>
+                <iframe src="https://www.youtube.com/embed/fD6yZUc9JLc" title="Video Destacado 3"></iframe>
+            </div>
+        </section>
+
+        <section id="comparacion">
+            <h2>Comparación de Estilo con Otros Podcasts</h2>
+            <table>
+                <tr>
+                    <th>Podcast</th>
+                    <th>Género</th>
+                    <th>Estilo Principal</th>
+                    <th>Interacción con Fans</th>
+                    <th>Nivel de Humor</th>
+                </tr>
+                <tr>
+                    <td>Las Alucines</td>
+                    <td>Comedia / Experiencias</td>
+                    <td>Exageración divertida</td>
+                    <td>Muy Alta (redes sociales)</td>
+                    <td>⭐⭐⭐⭐⭐</td>
+                </tr>
+                <tr>
+                    <td>Se Regalan Dudas</td>
+                    <td>Reflexión / Entrevistas</td>
+                    <td>Conversaciones profundas</td>
+                    <td>Alta</td>
+                    <td>⭐⭐⭐</td>
+                </tr>
+                <tr>
+                    <td>Creativo</td>
+                    <td>Entrevistas</td>
+                    <td>Profesional y serio</td>
+                    <td>Media</td>
+                    <td>⭐⭐</td>
+                </tr>
+                <tr>
+                    <td>La Cotorrisa</td>
+                    <td>Comedia</td>
+                    <td>Improvisación</td>
+                    <td>Muy Alta</td>
+                    <td>⭐⭐⭐⭐</td>
+                </tr>
+            </table>
+        </section>
+
+        <section id="formulario" class="form-section">
+            <div class="form-card">
+                <h2>Déjanos tu Opinión</h2>
+                <form action="#" method="post" aria-label="Formulario para enviar opiniones sobre el podcast Las Alucines">
+                    <fieldset>
+                        <legend>Datos Personales</legend>
+                        <div class="form-group">
+                            <label for="nombre">👤 Nombre:</label>
+                            <input type="text" id="nombre" name="nombre" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="correo">📧 Correo electrónico:</label>
+                            <input type="email" id="correo" name="correo" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="nacimiento">🎂 Fecha de nacimiento:</label>
+                            <input type="date" id="nacimiento" name="nacimiento">
+                        </div>
+                    </fieldset>
+
+                    <fieldset>
+                        <legend>Preferencias</legend>
+                        <div class="form-group">
+                            <label>⭐ ¿Cuál es tu plataforma favorita?</label><br>
+                            <input type="radio" id="spotify" name="plataforma" value="Spotify"> Spotify
+                            <input type="radio" id="youtube" name="plataforma" value="YouTube"> YouTube
+                            <input type="radio" id="tiktok" name="plataforma" value="TikTok"> TikTok
+                        </div>
+                        <div class="form-group">
+                            <label>✅ ¿Qué te gusta más del podcast?</label><br>
+                            <input type="checkbox" name="gusto" value="humor"> Humor
+                            <input type="checkbox" name="gusto" value="historias"> Historias
+                            <input type="checkbox" name="gusto" value="comunidad"> Comunidad
+                        </div>
+                        <div class="form-group">
+                            <label for="foto">📷 Sube una foto de perfil:</label>
+                            <input type="file" id="foto" name="foto">
+                        </div>
+                    </fieldset>
+
+                    <fieldset>
+                        <legend>Tu Opinión</legend>
+                        <div class="form-group">
+                            <label for="mensaje">💬 Tu opinión:</label>
+                            <textarea id="mensaje" name="mensaje" rows="4" required></textarea>
+                        </div>
+                    </fieldset>
+
+                    <button type="submit" class="form-submit">Enviar Opinión</button>
+                </form>
+            </div>
+        </section>
+
+        <section id="elementos">
+            <h2>Elementos HTML y Herramientas Utilizadas</h2>
+            <ul>
+                <li><code>&lt;!DOCTYPE html&gt;</code> → Declaración del documento.</li>
+                <li><code>&lt;html&gt;</code> → Etiqueta raíz del documento.</li>
+                <li><code>&lt;head&gt;</code> → Sección de metadatos.</li>
+                <li><code>&lt;body&gt;</code> → Contenido visible de la página.</li>
+                <li><code>&lt;meta charset="UTF-8"&gt;</code> → Codificación de caracteres.</li>
+                <li><code>&lt;meta name="viewport"&gt;</code> → Configuración para dispositivos móviles.</li>
+                <li><code>&lt;title&gt;</code> → Título de la página en el navegador.</li>
+                <li><code>&lt;link&gt;</code> → Importación de fuentes externas de Google Fonts.</li>
+                <li><code>&lt;style&gt;</code> → Estilos CSS incrustados.</li>
+                <li><code>&lt;header&gt;</code> → Encabezado de la página.</li>
+                <li><code>&lt;nav&gt;</code> → Navegación principal.</li>
+                <li><code>&lt;section&gt;</code> → Secciones temáticas del contenido.</li>
+                <li><code>&lt;footer&gt;</code> → Pie de página.</li>
+                <li><code>&lt;h1&gt;</code> → Encabezado principal.</li>
+                <li><code>&lt;h2&gt;</code> → Encabezados de sección.</li>
+                <li><code>&lt;h3&gt;</code> → Subencabezados.</li>
+                <li><code>&lt;p&gt;</code> → Párrafos de texto.</li>
+                <li><code>&lt;img&gt;</code> → Imágenes con atributos alt y src.</li>
+                <li><code>&lt;ul&gt;</code> → Lista no ordenada.</li>
+                <li><code>&lt;li&gt;</code> → Elementos de lista.</li>
+                <li><code>&lt;table&gt;</code> → Tabla para datos estructurados.</li>
+                <li><code>&lt;tr&gt;</code> → Filas de la tabla.</li>
+                <li><code>&lt;th&gt;</code> → Celdas de encabezado en tabla.</li>
+                <li><code>&lt;td&gt;</code> → Celdas de datos en tabla.</li>
+                <li><code>&lt;iframe&gt;</code> → Embeber videos de YouTube.</li>
+                <li><code>&lt;form&gt;</code> → Formulario para entrada de datos.</li>
+                <li><code>&lt;fieldset&gt;</code> → Agrupador de campos en formulario.</li>
+                <li><code>&lt;legend&gt;</code> → Título para fieldset.</li>
+                <li><code>&lt;input&gt;</code> → Campos de entrada (text, email, date, radio, checkbox, file).</li>
+                <li><code>&lt;textarea&gt;</code> → Área de texto multilínea.</li>
+                <li><code>&lt;button&gt;</code> → Botón de envío.</li>
+                <li><code>&lt;audio&gt;</code> → Reproducción de audio MP3.</li>
+                <li><code>&lt;video&gt;</code> → Video de fondo con autoplay y loop.</li>
+                <li><code>&lt;script&gt;</code> → Código JavaScript para interacciones.</li>
+                <li>Atributo <code>href</code> → Enlaces en anclas y nav.</li>
+                <li>Atributo <code>src</code> → Fuentes de imágenes, audio y video.</li>
+                <li>Atributo <code>alt</code> → Descripción alternativa para imágenes.</li>
+                <li>Atributo <code>required</code> → Validación en formularios.</li>
+                <li>Atributo <code>type</code> → Tipos de input en formularios.</li>
+                <li>Atributo <code>name</code> → Identificadores para campos de formulario.</li>
+                <li>Atributo <code>id</code> → Identificadores únicos para elementos.</li>
+                <li>Atributo <code>class</code> → Clases CSS para estilos.</li>
+                <li>CSS: <code>display: flex</code> → Layout flexible en header y nav.</li>
+                <li>CSS: <code>grid</code> → Layout de cuadrícula en galería y videos.</li>
+                <li>CSS: <code>transition</code> → Animaciones suaves en hover.</li>
+                <li>CSS: <code>box-shadow</code> → Sombras para profundidad visual.</li>
+                <li>CSS: <code>border-radius</code> → Bordes redondeados en elementos.</li>
+                <li>CSS: <code>@media</code> → Consultas para responsividad en diferentes tamaños de pantalla.</li>
+                <li>CSS: <code>nth-child</code> → Estilos alternos en filas de tabla.</li>
+                <li>JavaScript: <code>IntersectionObserver</code> → Fade-in al scroll.</li>
+                <li>JavaScript: <code>addEventListener</code> → Manejo de eventos como click y load.</li>
+            </ul>
+        </section>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Las Alucines | Sitio Web Estudiantil</p>
+        <div>
+            <a href="https://www.instagram.com/lasalucines_podcast/" target="_blank">Instagram</a> |
+            <a href="https://www.youtube.com/@lasalucinespodcast" target="_blank">YouTube</a> |
+            <a href="https://open.spotify.com/show/5kopp3hL0uRgLZUh7nOvia" target="_blank">Spotify</a> |
+            <a href="https://www.tiktok.com/@lasalucinespodcast" target="_blank">TikTok</a>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const sections = document.querySelectorAll('section:not(#elementos)');
+            const video = document.querySelector('#intro video');
+            const audio = document.querySelector('audio');
+            const toggleLink = document.getElementById('toggle-elementos');
+            const elementosSection = document.getElementById('elementos');
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+
+            const tryPlayMedia = () => {
+                if (video) {
+                    video.muted = true;
+                    video.play().catch(err => {
+                        console.log('Error al reproducir video:', err);
+                    });
+                }
+                if (audio) {
+                    audio.muted = false;
+                    audio.play().catch(err => {
+                        console.log('Error al reproducir audio:', err);
+                    });
+                }
+            };
+
+            document.addEventListener('click', tryPlayMedia);
+
+            if (video) {
+                video.play().catch(err => {
+                    console.log('Reproducción automática de video bloqueada:', err);
+                });
+            }
+
+            if (toggleLink) {
+                toggleLink.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    if (elementosSection.classList.contains('active')) {
+                        elementosSection.classList.remove('active');
+                        toggleLink.textContent = 'Herramientas Utilizadas';
+                    } else {
+                        elementosSection.classList.add('active');
+                        toggleLink.textContent = 'Ocultar Herramientas';
+                        elementosSection.scrollIntoView({ behavior: 'smooth' });
+                        setTimeout(() => {
+                            observer.observe(elementosSection);
+                        }, 100);
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>
